@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://bm6dth58sggql"]
 
 [ext_resource type="Script" uid="uid://dkcqqh1dit740" path="res://ui/crafting_recipe_button.gd" id="1_ls0rc"]
-[ext_resource type="Texture2D" uid="uid://b7x6t8x4emxf3" path="res://resources/assets/ctij_crafting_result_arrow.png" id="1_qmybc"]
-[ext_resource type="Texture2D" uid="uid://caecqjymmlkt7" path="res://resources/assets/ctij_item_healing_potion.png" id="2_ls0rc"]
 
 [node name="CraftingRecipeButton" type="Button" unique_id=1294204709]
 custom_minimum_size = Vector2(370, 72)
@@ -11,13 +9,12 @@ offset_bottom = 8.0
 script = ExtResource("1_ls0rc")
 
 [node name="RequirementContainer" type="HBoxContainer" parent="." unique_id=235542940]
-custom_minimum_size = Vector2(150, 70)
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="ResultContainer" type="HBoxContainer" parent="." unique_id=127428171]
-custom_minimum_size = Vector2(150, 0)
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -26,13 +23,3 @@ anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 2
 alignment = 2
-
-[node name="PointingArrow" type="TextureRect" parent="ResultContainer" unique_id=1483015515]
-layout_mode = 2
-texture = ExtResource("1_qmybc")
-expand_mode = 2
-
-[node name="ResultItem" type="TextureRect" parent="ResultContainer" unique_id=795327640]
-layout_mode = 2
-texture = ExtResource("2_ls0rc")
-expand_mode = 2

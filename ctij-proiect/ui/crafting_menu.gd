@@ -11,6 +11,7 @@ const INVENTORY_ITEM = preload("res://ui/inventory_item.tscn")
 func _ready():
 	init_slots()
 	inventory.updated.connect(update_from_inventory)
+	load_crafting_recipes()
 
 #region INVENTORY
 func init_slots():
@@ -100,5 +101,12 @@ func inventory_move_item(item:Item, grid_pos:Vector2i):
 
 #region CRAFTING
 const CRAFTING_RECIPE_BUTTON = preload("res://ui/crafting_recipe_button.tscn")
+@onready var crafting_list_container: VBoxContainer = $BG/HBoxContainer/CraftingListSection/Crafting/CraftingListContainer
 
+func load_crafting_recipes():
+	for recipe in CraftingRecipeManager.recipes:
+		var recipe_button:CraftingRecipeButton = CRAFTING_RECIPE_BUTTON.instantiate()
+		crafting_list_container.add_child(recipe_button)
+		recipe_button.crafting_recipe = recipe
+		recipe_button.show_visual_recipe()
 #endregion

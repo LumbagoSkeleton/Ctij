@@ -12,8 +12,10 @@ scenes/2/scene = ExtResource("2_sx142")
 texture = ExtResource("2_1gwln")
 texture_region_size = Vector2i(36, 36)
 0:0/0 = 0
+0:0/0/y_sort_origin = 8
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.74523, -12, 13.382494, -12, 13.063862, 0.95589066, -13.063862, 0.63726044)
 1:0/0 = 0
+1:0/0/y_sort_origin = 8
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-15.612907, -12, 14.657013, -12, 14.338383, 1.2745247, -15.294277, 0.63726044)
 
 [resource]

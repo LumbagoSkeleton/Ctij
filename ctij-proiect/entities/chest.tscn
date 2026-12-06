@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cvr4s6a7ygwvv" path="res://resources/assets/ctij_station_tilemap.png" id="2_hbcot"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbcot"]
-size = Vector2(24, 16)
+size = Vector2(34, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wlpgp"]
 radius = 29.15476

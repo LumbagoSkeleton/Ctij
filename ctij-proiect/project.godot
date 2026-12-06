@@ -19,6 +19,7 @@ config/icon="res://resources/assets/icon.svg"
 [autoload]
 
 PlayerData="*uid://dmxi28sq57pvp"
+CraftingRecipeManager="*uid://c0kcbdhn2j706"
 
 [display]
 

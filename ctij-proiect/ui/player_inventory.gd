@@ -43,7 +43,7 @@ func clear_item_at(grid_pos:Vector2i):
 ## Getting the position of a slot in UI space
 ## the   h a r d     way >:)
 func get_slot_position(slot:InventorySlot): 
-	var base_position:Vector2 = Vector2(-124, -22) # harcoded value for top left corner position
+	var base_position:Vector2 = global_position + Vector2(-148, -48) # harcoded value for top left corner position
 	# add to base position based on slot position in inv grid
 	# the 4 is for GridContainer child offset
 	base_position += Vector2(slot.grid_pos.x * InventorySlot.WIDTH, slot.grid_pos.y * InventorySlot.HEIGHT)
@@ -52,7 +52,7 @@ func get_slot_position(slot:InventorySlot):
 
 ## Gets the closest slot to a certain position in UI space
 func get_closest_slot(item_position:Vector2):
-	item_position += Vector2(InventorySlot.WIDTH, InventorySlot.HEIGHT) # approx one tile worth offset
+	#item_position += Vector2(InventorySlot.WIDTH, InventorySlot.HEIGHT) # approx one tile worth offset
 	var closest_slot:InventorySlot = null
 	var closest_distance = 9999999 # outrageous num to init min
 	#print_debug("position to begin: " +str(item_position))

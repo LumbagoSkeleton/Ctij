@@ -5,6 +5,7 @@ class_name CraftingRecipe
 var requires:Array[Item]
 var gives:Array[Item]
 
+
 func craft():
 	if player_has_resources():
 		for recipe_item in requires:
@@ -19,7 +20,7 @@ func craft():
 			for c in range(0,PlayerData.inventory.COLUMNS-1):
 				var grid_pos = Vector2i(r,c)
 				var item_at_grid_pos:Item = PlayerData.inventory.get_item_at_grid_pos(grid_pos)
-				if item_at_grid_pos != null:
+				if item_at_grid_pos == null:
 					PlayerData.inventory.add_item(grid_pos, item_at_grid_pos)
 					continue
 				elif item_at_grid_pos.id == given_item.id:

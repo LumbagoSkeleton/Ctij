@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dq3dh8gycgurq"]
 
+[ext_resource type="Script" uid="uid://b1to60csn1aq" path="res://ui/crafting_menu.gd" id="1_srlpo"]
+
 [sub_resource type="CanvasTexture" id="CanvasTexture_m0vqy"]
 specular_color = Color(0.3553136, 0.35531354, 0.35531357, 1)
 
@@ -15,6 +17,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_srlpo")
 
 [node name="BG" type="TextureRect" parent="." unique_id=1826881168]
 self_modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
@@ -37,22 +40,22 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="InventoryUIContainer" type="VBoxContainer" parent="BG/HBoxContainer" unique_id=760837693]
+[node name="InventoryListSection" type="VBoxContainer" parent="BG/HBoxContainer" unique_id=760837693]
 custom_minimum_size = Vector2(720, 580)
 layout_mode = 2
 
-[node name="InventoryTitle" type="Label" parent="BG/HBoxContainer/InventoryUIContainer" unique_id=1933319841]
+[node name="InventoryTitle" type="Label" parent="BG/HBoxContainer/InventoryListSection" unique_id=1933319841]
 layout_mode = 2
-text = "Crafting"
+text = "Inventory"
 label_settings = SubResource("LabelSettings_srlpo")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Inventory" type="Control" parent="BG/HBoxContainer/InventoryUIContainer" unique_id=1658998529]
+[node name="Inventory" type="Control" parent="BG/HBoxContainer/InventoryListSection" unique_id=1658998529]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="InventoryBG" type="TextureRect" parent="BG/HBoxContainer/InventoryUIContainer/Inventory" unique_id=1709322514]
+[node name="InventoryBG" type="TextureRect" parent="BG/HBoxContainer/InventoryListSection/Inventory" unique_id=1709322514]
 self_modulate = Color(0, 0, 0, 0.25882354)
 layout_mode = 1
 anchors_preset = 8
@@ -67,3 +70,63 @@ offset_bottom = 210.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("CanvasTexture_cywfm")
+
+[node name="InventoryItemGridContainer" type="GridContainer" parent="BG/HBoxContainer/InventoryListSection/Inventory/InventoryBG" unique_id=421534327]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -160.5
+offset_right = 230.0
+offset_bottom = 160.5
+grow_horizontal = 2
+grow_vertical = 2
+columns = 6
+
+[node name="CraftingListSection" type="VBoxContainer" parent="BG/HBoxContainer" unique_id=1694355687]
+custom_minimum_size = Vector2(520, 580)
+layout_mode = 2
+
+[node name="CraftingTitle" type="Label" parent="BG/HBoxContainer/CraftingListSection" unique_id=1389051395]
+layout_mode = 2
+text = "Crafting"
+label_settings = SubResource("LabelSettings_srlpo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Crafting" type="Control" parent="BG/HBoxContainer/CraftingListSection" unique_id=1149805476]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CraftingBG" type="TextureRect" parent="BG/HBoxContainer/CraftingListSection/Crafting" unique_id=1510253476]
+self_modulate = Color(0, 0, 0, 0.25882354)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -210.5
+offset_right = 210.0
+offset_bottom = 210.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_cywfm")
+
+[node name="CraftingListContainer" type="VBoxContainer" parent="BG/HBoxContainer/CraftingListSection/Crafting" unique_id=1818314599]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -190.5
+offset_right = 290.0
+offset_bottom = 190.5
+grow_horizontal = 2
+grow_vertical = 2

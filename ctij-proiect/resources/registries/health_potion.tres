@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemEntry" format=3 uid="uid://daijlw544i1xt"]
+
+[ext_resource type="Script" uid="uid://htiygx68blws" path="res://resources/registries/item_entry.gd" id="1_vmqd2"]
+[ext_resource type="Texture2D" uid="uid://caecqjymmlkt7" path="res://resources/assets/ctij_item_healing_potion.png" id="2_0snbo"]
+
+[resource]
+script = ExtResource("1_vmqd2")
+id = 3
+sprite = ExtResource("2_0snbo")
+max_amount = 16
+metadata/_custom_type_script = "uid://htiygx68blws"

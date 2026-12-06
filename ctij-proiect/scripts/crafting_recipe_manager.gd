@@ -1,6 +1,6 @@
 extends Node
 
-var recipes:Array = []
+var recipes:Array[CraftingRecipe] = []
 
 ## requires: [{"item_id": int, "item_amount": int},...]
 ## gives: [{"item_id": int, "item_amount": int},...]

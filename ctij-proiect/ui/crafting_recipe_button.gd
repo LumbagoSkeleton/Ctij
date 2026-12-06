@@ -23,6 +23,12 @@ func show_visual_recipe():
 	if not crafting_recipe.player_has_resources():
 		disabled = true
 
+func update_disabled():
+	if not crafting_recipe.player_has_resources():
+		disabled = true
+	else:
+		disabled = false
+
 func add_pointing_arrow():
 	var rect:TextureRect = TextureRect.new()
 	rect.texture = CRAFTING_RESULT_ARROW

@@ -14,6 +14,15 @@ func _ready():
 func populate_inventory(): # temp function to test inventory mechanics
 	inventory.set_size(4,6)
 	#print_debug(ITEM_REGISTRY.get_indexed_properties())
+	# Crafting testing
+	var pos_1 = Vector2(0,0)
+	var nettle = Item.new()
+	nettle.init(0,12)
+	var pos_2 = Vector2(0,1)
+	var water = Item.new()
+	water.init(2,1)
+	inventory.add_item(pos_1,nettle)
+	inventory.add_item(pos_2,water)
 	for i in range(0, randi_range(1,5)):
 		var item = Item.new()
 		var id = randi_range(0,1)

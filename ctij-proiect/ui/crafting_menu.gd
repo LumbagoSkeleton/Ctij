@@ -104,9 +104,10 @@ const CRAFTING_RECIPE_BUTTON = preload("res://ui/crafting_recipe_button.tscn")
 @onready var crafting_list_container: VBoxContainer = $BG/HBoxContainer/CraftingListSection/Crafting/CraftingListContainer
 
 func load_crafting_recipes():
-	for recipe in CraftingRecipeManager.recipes:
+	for recipe:CraftingRecipe in CraftingRecipeManager.recipes:
 		var recipe_button:CraftingRecipeButton = CRAFTING_RECIPE_BUTTON.instantiate()
 		crafting_list_container.add_child(recipe_button)
 		recipe_button.crafting_recipe = recipe
 		recipe_button.show_visual_recipe()
+		recipe_button.pressed.connect(func(): recipe.craft(); recipe_button.update_disabled())
 #endregion

@@ -15,18 +15,26 @@ func craft():
 					player_item.item_amount -= recipe_item.item_amount
 					PlayerData.inventory.update_item(grid_pos, player_item)
 					continue
-	for given_item in gives:
-		for r in range(0, PlayerData.inventory.ROWS-1):
-			for c in range(0,PlayerData.inventory.COLUMNS-1):
-				var grid_pos = Vector2i(r,c)
-				var item_at_grid_pos:Item = PlayerData.inventory.get_item_at_grid_pos(grid_pos)
-				if item_at_grid_pos == null:
-					PlayerData.inventory.add_item(grid_pos, item_at_grid_pos)
-					continue
-				elif item_at_grid_pos.id == given_item.id:
-					item_at_grid_pos.item_amount += given_item.item_amount
-					PlayerData.inventory.update_item(grid_pos, item_at_grid_pos)
-					continue
+		# funky ahh fix cuz im kinda tupid to figure out how continue works
+		# anyways this should work as a proper skip 
+		for given_item in gives:
+			var valid_slot_search = get_first_valid_slot(given_item)
+			if valid_slot_search["operation"] == 1:
+				PlayerData.inventory.add_item(valid_slot_search["position"], given_item)
+			if valid_slot_search["operation"] == 2:
+				PlayerData.inventory.update_item(valid_slot_search["position"], valid_slot_search["stacked_item"])
+
+func get_first_valid_slot(item):
+	for r in range(0, PlayerData.inventory.ROWS-1):
+		for c in range(0,PlayerData.inventory.COLUMNS-1):
+			# checks for first free/stackable slot in inventory 
+			var grid_pos = Vector2i(r,c)
+			var item_at_grid_pos:Item = PlayerData.inventory.get_item_at_grid_pos(grid_pos)
+			if item_at_grid_pos == null:
+				return {"position": grid_pos, "operation":1} # code 1 - add item to empty slot
+			elif item_at_grid_pos.id == item.id:
+				return {"position": grid_pos, "operation":2, "stacked_item":item_at_grid_pos} # code 2 - stack item to occupied stackable slot
+	return {"position": null, "operation":-1} # no valid position found
 
 func player_has_resources() -> bool: # checks each item in inventory
 	for recipe_item in requires:

@@ -19,3 +19,7 @@ func create_recipe(requires:Array[Dictionary], gives:Array[Dictionary]):
 func _ready():
 	recipes.append(create_recipe([{"item_id":0,"item_amount":5},{"item_id":2,"item_amount":1}],
 									[{"item_id":3,"item_amount":1}]))
+	recipes.append(create_recipe([{"item_id":1,"item_amount":-1}],
+									[{"item_id":4,"item_amount":4}]))
+	recipes.append(create_recipe([{"item_id":4,"item_amount":6}],
+									[{"item_id":1,"item_amount":-1}]))

@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cwk57tswjddf6"]
+
+[ext_resource type="Script" uid="uid://ff0qai17aj22" path="res://pause_menu.gd" id="1_50142"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_wlpgp"]
+specular_color = Color(0.3553136, 0.35531354, 0.35531357, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wlpgp"]
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_ejwgg"]
+font_size = 32
+
+[node name="PauseMenu" type="Control" unique_id=2132443785]
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_50142")
+
+[node name="BG" type="TextureRect" parent="." unique_id=389587942]
+self_modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -610.0
+offset_top = -290.0
+offset_right = 610.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_wlpgp")
+
+[node name="InventoryTitle" type="Label" parent="BG" unique_id=1481013822]
+layout_mode = 0
+offset_right = 1220.0
+offset_bottom = 55.0
+text = "Paused"
+label_settings = SubResource("LabelSettings_wlpgp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InventoryUIContainer" type="VBoxContainer" parent="BG" unique_id=583289336]
+custom_minimum_size = Vector2(1220, 580)
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 580.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BG" unique_id=318164167]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Resume" type="Button" parent="BG" unique_id=1454061061]
+custom_minimum_size = Vector2(350, 70)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -375.0
+offset_top = -100.0
+offset_right = -25.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="BG/Resume" unique_id=333297937]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Resume"
+label_settings = SubResource("LabelSettings_ejwgg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackToMain" type="Button" parent="BG" unique_id=572737577]
+custom_minimum_size = Vector2(350, 70)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -100.0
+offset_right = 375.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="BG/BackToMain" unique_id=20101631]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back to main menu"
+label_settings = SubResource("LabelSettings_ejwgg")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bbnu1nqa4osfl" path="res://resources/assets/ctij_item_rusted_dagger.png" id="2_5kwlr"]
 [ext_resource type="Texture2D" uid="uid://byjo4088evfo1" path="res://resources/assets/ctij_item_water_bottle.png" id="3_gxps2"]
 [ext_resource type="Texture2D" uid="uid://caecqjymmlkt7" path="res://resources/assets/ctij_item_healing_potion.png" id="4_djf5t"]
+[ext_resource type="Texture2D" uid="uid://cosll8njq0rfa" path="res://resources/assets/ctij_item_scrap.png" id="5_djf5t"]
 
 [resource]
 script = ExtResource("1_c26g3")
@@ -21,12 +22,14 @@ _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://cka6flc8pqy8l": &"rusted_dagger",
 &"uid://daijlw544i1xt": &"health_potion",
 &"uid://dwh8j40h4g6kp": &"water_bottle",
-&"uid://dxikpdqgaluf3": &"nettle"
+&"uid://dxikpdqgaluf3": &"nettle",
+&"uid://hnyc3a71r4ta": &"scrap_metal"
 })
 _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"health_potion": &"uid://daijlw544i1xt",
 &"nettle": &"uid://dxikpdqgaluf3",
 &"rusted_dagger": &"uid://cka6flc8pqy8l",
+&"scrap_metal": &"uid://hnyc3a71r4ta",
 &"water_bottle": &"uid://dwh8j40h4g6kp"
 })
 _property_index = Dictionary[StringName, Dictionary]({
@@ -42,6 +45,9 @@ _property_index = Dictionary[StringName, Dictionary]({
 },
 3: {
 &"health_potion": true
+},
+4: {
+&"scrap_metal": true
 }
 },
 &"max_amount": {
@@ -51,6 +57,7 @@ _property_index = Dictionary[StringName, Dictionary]({
 16: {
 &"health_potion": true,
 &"nettle": true,
+&"scrap_metal": true,
 &"water_bottle": true
 }
 },
@@ -58,14 +65,17 @@ _property_index = Dictionary[StringName, Dictionary]({
 ExtResource("2_5kwlr"): {
 &"rusted_dagger": true
 },
-ExtResource("1_utrdk"): {
-&"nettle": true
+ExtResource("4_djf5t"): {
+&"health_potion": true
 },
 ExtResource("3_gxps2"): {
 &"water_bottle": true
 },
-ExtResource("4_djf5t"): {
-&"health_potion": true
+ExtResource("1_utrdk"): {
+&"nettle": true
+},
+ExtResource("5_djf5t"): {
+&"scrap_metal": true
 }
 }
 })

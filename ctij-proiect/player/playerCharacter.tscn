@@ -62,6 +62,7 @@ texture = ExtResource("6_nyv0g")
 shape = SubResource("CircleShape2D_wlpgp")
 
 [node name="UICanvas" parent="." unique_id=813790363 instance=ExtResource("2_0yu2b")]
+z_index = 500
 scale = Vector2(0.333, 0.333)
 
 [connection signal="area_entered" from="StationDetecter" to="." method="_on_station_detecter_area_entered"]

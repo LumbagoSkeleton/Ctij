@@ -9,20 +9,23 @@ var gives:Array[Item]
 func craft():
 	if player_has_resources():
 		for recipe_item in requires:
-			for player_item:Item in PlayerData.inventory.items.values():
-				if player_item.id == recipe_item.id:
-					var grid_pos = PlayerData.inventory.get_grid_pos_of_item(player_item)
-					player_item.item_amount -= recipe_item.item_amount
-					PlayerData.inventory.update_item(grid_pos, player_item)
-					continue
-		# funky ahh fix cuz im kinda tupid to figure out how continue works
-		# anyways this should work as a proper skip 
+			var player_item_dict = get_first_required_item(recipe_item)
+			if player_item_dict != null:
+				player_item_dict["inv_item"].item_amount -= recipe_item.item_amount
+				PlayerData.inventory.update_item(player_item_dict["inv_position"], player_item_dict["inv_item"])
 		for given_item in gives:
 			var valid_slot_search = get_first_valid_slot(given_item)
 			if valid_slot_search["operation"] == 1:
 				PlayerData.inventory.add_item(valid_slot_search["position"], given_item)
 			if valid_slot_search["operation"] == 2:
 				PlayerData.inventory.update_item(valid_slot_search["position"], valid_slot_search["stacked_item"])
+
+func get_first_required_item(item):
+	for player_item:Item in PlayerData.inventory.items.values():
+		if player_item.id == item.id:
+			var grid_pos = PlayerData.inventory.get_grid_pos_of_item(player_item)
+			return {"inv_position": grid_pos, "inv_item": player_item}
+	return null
 
 func get_first_valid_slot(item):
 	for r in range(0, PlayerData.inventory.ROWS-1):

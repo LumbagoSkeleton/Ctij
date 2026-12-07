@@ -105,9 +105,13 @@ const CRAFTING_RECIPE_BUTTON = preload("res://ui/crafting_recipe_button.tscn")
 
 func load_crafting_recipes():
 	for recipe:CraftingRecipe in CraftingRecipeManager.recipes:
+		print_debug("RECIPE: [requires]: " + str(recipe.requires) + "; [gives]: " + str(recipe.gives))
 		var recipe_button:CraftingRecipeButton = CRAFTING_RECIPE_BUTTON.instantiate()
 		crafting_list_container.add_child(recipe_button)
 		recipe_button.crafting_recipe = recipe
+		# remove any prior garbage connections
+		for connection in recipe_button.pressed.get_connections():
+			recipe_button.pressed.disconnect(connection["callable"])
 		recipe_button.show_visual_recipe()
 		recipe_button.pressed.connect(func(): recipe.craft(); refresh_availability())
 

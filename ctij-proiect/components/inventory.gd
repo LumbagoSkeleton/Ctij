@@ -5,8 +5,6 @@ extends Node
 
 class_name Inventory
 
-const ITEM_REGISTRY = preload("uid://c0feiqx4dv1fe")
-
 var ROWS
 var COLUMNS
 
@@ -19,8 +17,13 @@ func set_size(rows:int, columns:int):
 	COLUMNS = columns
 
 func add_item(grid_pos:Vector2i, item:Item):
-	items.get_or_add(grid_pos, item)
+	if items.has(grid_pos): # does nothing but still emits updated
+		updated.emit()
+		return -1
+	items[grid_pos] = item 
+	#items.get_or_add(grid_pos, item)
 	updated.emit()
+	return 0
 
 func update_item(grid_pos:Vector2i, item:Item):
 	if item.item_amount == 0:
@@ -52,9 +55,11 @@ func remove_item(grid_pos:Vector2i):
 func stack_items(old_grid_pos:Vector2i, new_grid_pos:Vector2i):
 	var old_item:Item = items.get(old_grid_pos)
 	var new_item:Item = items.get(new_grid_pos)
+	if old_item == new_item: # straight up the same damn item
+		return
 	if old_item.id != new_item.id: # not the same type of item
 		return
-	var item_data:ItemEntry = ITEM_REGISTRY.load_entry(ITEM_REGISTRY.filter(&"id", old_item.id)[0])
+	var item_data:ItemEntry = ItemRegistryGlobal.get_item_by_id(old_item.id)
 	if item_data.max_amount == -1: # item itself is unstackable
 		return
 	if old_item.item_amount + new_item.item_amount > item_data.max_amount: # overflow - 2 items

@@ -11,8 +11,11 @@ func craft():
 		for recipe_item in requires:
 			var player_item_dict = get_first_required_item(recipe_item)
 			if player_item_dict != null:
-				player_item_dict["inv_item"].item_amount -= recipe_item.item_amount
-				PlayerData.inventory.update_item(player_item_dict["inv_position"], player_item_dict["inv_item"])
+				if player_item_dict["inv_item"].item_amount == -1: # unstackable - remove item straight up
+					PlayerData.inventory.remove_item(player_item_dict["inv_position"])
+				else:
+					player_item_dict["inv_item"].item_amount -= recipe_item.item_amount
+					PlayerData.inventory.update_item(player_item_dict["inv_position"], player_item_dict["inv_item"])
 		for given_item in gives:
 			var valid_slot_search = get_first_valid_slot(given_item)
 			if valid_slot_search["operation"] == 1:
@@ -29,16 +32,23 @@ func get_first_required_item(item):
 	return null
 
 func get_first_valid_slot(item:Item):
-	for r in range(0, PlayerData.inventory.ROWS-1):
-		for c in range(0,PlayerData.inventory.COLUMNS-1):
+	var code
+	for r in range(0, PlayerData.inventory.ROWS):
+		for c in range(0,PlayerData.inventory.COLUMNS):
 			# checks for first free/stackable slot in inventory 
-			var grid_pos = Vector2i(r,c)
+			var grid_pos = Vector2i(c,r)
 			var item_at_grid_pos:Item = PlayerData.inventory.get_item_at_grid_pos(grid_pos)
 			if item_at_grid_pos == null:
-				return {"position": grid_pos, "operation":1} # code 1 - add item to empty slot
+				code = {"position": grid_pos, "operation":1} # code 1 - add item to empty slot
+				print_debug(code)
+				return code 
 			elif item_at_grid_pos.id == item.id and item.item_amount != -1:
-				return {"position": grid_pos, "operation":2, "stacked_item":item_at_grid_pos} # code 2 - stack item to occupied stackable slot
-	return {"position": null, "operation":-1} # no valid position found
+				code = {"position": grid_pos, "operation":2, "stacked_item":item_at_grid_pos} # code 2 - stack item to occupied stackable slot
+				print_debug(code)
+				return code
+	code = {"position": null, "operation":-1} # no valid position found
+	print_debug(code)
+	return code
 
 func player_has_resources() -> bool: # checks each item in inventory
 	for recipe_item in requires:

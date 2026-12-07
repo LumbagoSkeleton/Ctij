@@ -2,8 +2,6 @@ extends Control
 
 class_name InventoryItem
 
-const ITEM_REGISTRY = preload("res://resources/registries/item_registry.tres")
-
 @onready var texture_rect: TextureRect = $TextureRect
 @onready var label: Label = $Label
 @onready var is_draggable: Label = $is_draggable
@@ -13,8 +11,9 @@ var dragged:bool = false
 
 func set_data(id:int, amount:int):
 	# funky method to fit to load_entry but generally there should only be one entry per id so its ok
-	var string_id = ITEM_REGISTRY.filter(&"id", id)[0] 
-	var item_resource:ItemEntry = ITEM_REGISTRY.load_entry(string_id)
+	#var string_id = ITEM_REGISTRY.filter(&"id", id)[0] 
+	#var item_resource:ItemEntry = ITEM_REGISTRY.load_entry(string_id)
+	var item_resource = ItemRegistryGlobal.get_item_by_id(id)
 	#print_debug(str(id) + " " + str(item_resource.sprite.resource_path) + " " + str(item_resource.max_amount))
 	var texture = item_resource.sprite
 	texture_rect.texture = texture

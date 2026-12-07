@@ -21,6 +21,7 @@ config/icon="res://resources/assets/icon.svg"
 PlayerData="*uid://dmxi28sq57pvp"
 CraftingRecipeManager="*uid://c0kcbdhn2j706"
 DungeonManager="*uid://c5vy7dq3k5lo2"
+ItemRegistryGlobal="*uid://cp1dxue5k07xv"
 
 [display]
 

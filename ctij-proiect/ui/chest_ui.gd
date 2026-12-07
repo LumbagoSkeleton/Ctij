@@ -131,11 +131,11 @@ func add_item(container:InventorySlot.ContainerType, grid_pos:Vector2i, item:Ite
 					chest_move_item(item, slot_to_snap.grid_pos)
 			else: # intercontainer item moving
 				if slot_to_snap.container == InventorySlot.ContainerType.PLAYER and slot.container == InventorySlot.ContainerType.CHEST:
-					chest.inventory.remove_item(slot.grid_pos)
-					PlayerData.inventory.add_item(slot_to_snap.grid_pos, item)
+					if PlayerData.inventory.add_item(slot_to_snap.grid_pos, item) != -1: # successful move
+						chest.inventory.remove_item(slot.grid_pos)
 				elif slot_to_snap.container == InventorySlot.ContainerType.CHEST and slot.container == InventorySlot.ContainerType.PLAYER:
-					PlayerData.inventory.remove_item(slot.grid_pos)
-					chest.inventory.add_item(slot_to_snap.grid_pos, item)
+					if chest.inventory.add_item(slot_to_snap.grid_pos, item) != -1:
+						PlayerData.inventory.remove_item(slot.grid_pos)
 			#print_debug(slot_to_snap.grid_pos)
 		)
 

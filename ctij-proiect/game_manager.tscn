@@ -11,6 +11,7 @@ script = ExtResource("1_o2178")
 script = ExtResource("1_smx3j")
 
 [node name="MenuCanvas" type="Control" parent="." unique_id=530568543]
+custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

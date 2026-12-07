@@ -4,11 +4,13 @@ class_name UICanvas
 
 var current_station_menu
 var current_inventory_menu
+var pause_menu
 
 const PLAYER_INVENTORY = preload("res://ui/player_inventory.tscn")
 const CHEST_UI = preload("res://ui/chest_ui.tscn")
 const CRAFTING_MENU = preload("res://ui/crafting_menu.tscn")
 const DUNGEON_SELECT = preload("res://ui/dungeon_select.tscn")
+const PAUSE_MENU = preload("uid://cwk57tswjddf6")
 
 func open_station_menu(menu_template, station:Station = null):
 	if current_station_menu == null and current_inventory_menu == null: # dont overlap menus
@@ -35,4 +37,15 @@ func open_inventory():
 func close_inventory():
 	if current_inventory_menu != null:
 		current_inventory_menu.queue_free()
+		PlayerData.state = PlayerData.State.IDLE
+
+func open_pause_menu():
+	if pause_menu == null:
+		pause_menu = PAUSE_MENU.instantiate()
+		add_child(pause_menu)
+		PlayerData.state = PlayerData.State.IN_MENU
+
+func close_pause_menu():
+	if pause_menu != null:
+		pause_menu.queue_free()
 		PlayerData.state = PlayerData.State.IDLE

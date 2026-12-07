@@ -58,6 +58,11 @@ func _input(event: InputEvent) -> void:
 					else:
 						ui_canvas.close_station_menu()
 						PlayerData.state = PlayerData.State.IDLE
+		elif event.is_action_pressed("pause"):
+			if PlayerData.state == PlayerData.State.IDLE:
+				ui_canvas.open_pause_menu()
+			else:
+				ui_canvas.close_pause_menu()
 
 func _process(delta: float) -> void:
 	if is_left_mouse_pressed:

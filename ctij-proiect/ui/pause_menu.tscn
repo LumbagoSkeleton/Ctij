@@ -110,3 +110,6 @@ text = "Back to main menu"
 label_settings = SubResource("LabelSettings_ejwgg")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="pressed" from="BG/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="BG/BackToMain" to="." method="_on_back_to_main_pressed"]

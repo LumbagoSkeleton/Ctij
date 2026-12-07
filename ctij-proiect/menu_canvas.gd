@@ -2,16 +2,22 @@ extends Control
 
 class_name MenuCanvas
 
-const PLAYER_INVENTORY = preload("res://ui/player_inventory.tscn")
+const MAIN_MENU = preload("uid://dij0tmi5wlebf")
 
-func toggle_inventory(do_open:bool):
-	if do_open:
-		var inventory = PLAYER_INVENTORY.instantiate()
-		add_child(inventory)
+
+func load_main_menu():
+	var main_menu = MAIN_MENU.instantiate()
+	add_child(main_menu)
+
+func focus(is_focused:bool):
+	if is_focused:
+		mouse_filter = Control.MOUSE_FILTER_STOP
 	else:
-		for inv_instance in get_children():
-			if inv_instance is PlayerInventory:
-				remove_child(inv_instance)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func clear():
+	for child in get_children():
+		remove_child(child)
 
 func _ready() -> void:
 	pass

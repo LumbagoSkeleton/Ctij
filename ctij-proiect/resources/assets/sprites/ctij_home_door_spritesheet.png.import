@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg1b3eti4cy0r"
-path="res://.godot/imported/ctij_enemy_placeholder.png-bad0febd36c67b5210a84f6dbe7977da.ctex"
+uid="uid://dqpe1d2flmnww"
+path="res://.godot/imported/ctij_home_door_spritesheet.png-ce62fc943bb9c9b0c1a08fbc967f7fb9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/assets/ctij_enemy_placeholder.png"
-dest_files=["res://.godot/imported/ctij_enemy_placeholder.png-bad0febd36c67b5210a84f6dbe7977da.ctex"]
+source_file="res://resources/assets/sprites/ctij_home_door_spritesheet.png"
+dest_files=["res://.godot/imported/ctij_home_door_spritesheet.png-ce62fc943bb9c9b0c1a08fbc967f7fb9.ctex"]
 
 [params]
 

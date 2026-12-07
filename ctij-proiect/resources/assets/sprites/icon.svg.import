@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3dia38ceoa4t"
-path="res://.godot/imported/ctij_item_nettle.png-f46f4f5db948429fe2653b91262e7b26.ctex"
+uid="uid://c4p5e4ic81cx6"
+path="res://.godot/imported/icon.svg-7a5f5345b60fdc1496ac08c4d194df64.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/assets/ctij_item_nettle.png"
-dest_files=["res://.godot/imported/ctij_item_nettle.png-f46f4f5db948429fe2653b91262e7b26.ctex"]
+source_file="res://resources/assets/sprites/icon.svg"
+dest_files=["res://.godot/imported/icon.svg-7a5f5345b60fdc1496ac08c4d194df64.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

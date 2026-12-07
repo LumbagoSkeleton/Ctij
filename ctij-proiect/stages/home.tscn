@@ -1,39 +1,40 @@
 [gd_scene format=4 uid="uid://dssueh71vbnkr"]
 
-[ext_resource type="Texture2D" uid="uid://bxr7l8gbwu7h7" path="res://resources/assets/ctij_home_tileset.png" id="1_2r107"]
+[ext_resource type="Texture2D" uid="uid://bxr7l8gbwu7h7" path="res://resources/assets/tilesets/ctij_home_tileset.png" id="1_2r107"]
 [ext_resource type="TileSet" uid="uid://xteus5nfanme" path="res://resources/tilesets/interactables_tileset.tres" id="2_o8whc"]
+[ext_resource type="Script" uid="uid://rdgwh75k4wpa" path="res://scripts/objects.gd" id="3_o8whc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r107"]
 texture = ExtResource("1_2r107")
 texture_region_size = Vector2i(36, 24)
 0:3/0 = 0
-0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, -12, 18, -12, 18, -6.372616, -11.470707, -6.0539837, -11.789341, 12, -18, 12)
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, -12, 18, -12, 18, -6, -13.5, -6, -13.5, 12, -18, 12)
 1:3/0 = 0
-1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, -12, 18, -12, 18, -6.372616, -18, -6.0539837)
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(18, -6, -18, -6, -18, -12, 18, -12)
 2:3/0 = 0
-2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, -12, 18, -12, 18, -6.372616, -18, -6.0539837)
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(18, -6, -18, -6, -18, -12, 18, -12)
 3:3/0 = 0
-3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, -12, 18, -12, 18, -6.372616, 18, 12, 13.063862, 12, 13.063862, -6.691246, -18, -6.0539837)
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(13.5, 12, 13.5, -6, -18, -6, -18, -12, 18, -12, 18, 12)
 3:4/0 = 0
-3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(18, -12, 18, 12, 13.063862, 12, 13.063862, -12)
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(13.5, 12, 13.5, -12, 18, -12, 18, 12)
 2:4/0 = 0
 1:4/0 = 0
 0:4/0 = 0
-0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, 12, -18, -12, -11.789339, -12, -12.107967, 12)
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, -12, -13.5, -12, -13.5, 12, -18, 12)
 0:5/0 = 0
-0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, 12, -18, -12, -11.789339, -12, -12.107967, 12)
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, -12, -13.5, -12, -13.5, 12, -18, 12)
 1:5/0 = 0
 2:5/0 = 0
 3:5/0 = 0
-3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(18, -12, 18, 12, 13.063862, 12, 13.063862, -12)
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(13.5, 12, 13.5, -12, 18, -12, 18, 12)
 3:6/0 = 0
-3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(18, -12, 18, 12, -18, 12, -18, 6.0539856, 12.426598, 6.372616, 13.063862, -12)
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, 6, 13.5, 6, 13.5, -12, 18, -12, 18, 12, -18, 12)
 2:6/0 = 0
-2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(18, 12, -18, 12, -18, 6.0539856, 18, 6.372616)
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, 6, 18, 6, 18, 12, -18, 12)
 1:6/0 = 0
-1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(18, 12, -18, 12, -18, 6.0539856, 18, 6.372616)
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, 6, 18, 6, 18, 12, -18, 12)
 0:6/0 = 0
-0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(18, 12, -18, 12, -18, -12, -11.789339, -12, -12.107969, 6.372616, 18, 6.372616)
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, -12, -13.5, -12, -13.5, 6, 18, 6, 18, 12, -18, 12)
 
 [sub_resource type="TileSet" id="TileSet_6nqvd"]
 tile_size = Vector2i(36, 24)
@@ -72,5 +73,6 @@ tile_set = SubResource("TileSet_wlpgp")
 
 [node name="Objects" type="TileMapLayer" parent="." unique_id=2101567074]
 z_index = 5
-tile_map_data = PackedByteArray("AAD9//7/AAAAAAAAAQAAAP7/AAAAAAAAAgABAAMAAAAAAAAAAQD//wAAAAAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAD9//7/AAAAAAAAAQABAAMAAAAAAAAAAQD//wAAAAAAAAAAAQD///3/AAAAAAAAAwACAP7/AAAAAAAAAgA=")
 tile_set = ExtResource("2_o8whc")
+script = ExtResource("3_o8whc")

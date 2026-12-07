@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvr4s6a7ygwvv"
-path="res://.godot/imported/ctij_station_tilemap.png-67067d3bd1408928cf199d40544e5143.ctex"
+uid="uid://cosll8njq0rfa"
+path="res://.godot/imported/ctij_item_scrap.png-93e4e2c325145f747cc9e4107855ed70.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/assets/ctij_station_tilemap.png"
-dest_files=["res://.godot/imported/ctij_station_tilemap.png-67067d3bd1408928cf199d40544e5143.ctex"]
+source_file="res://resources/assets/sprites/inventory_items/ctij_item_scrap.png"
+dest_files=["res://.godot/imported/ctij_item_scrap.png-93e4e2c325145f747cc9e4107855ed70.ctex"]
 
 [params]
 

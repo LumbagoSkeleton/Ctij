@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="Registry" format=3 uid="uid://c0feiqx4dv1fe"]
 
 [ext_resource type="Script" uid="uid://dqtv77mng5dyh" path="res://addons/yard/registry.gd" id="1_c26g3"]
-[ext_resource type="Texture2D" uid="uid://d3dia38ceoa4t" path="res://resources/assets/ctij_item_nettle.png" id="1_utrdk"]
-[ext_resource type="Texture2D" uid="uid://bbnu1nqa4osfl" path="res://resources/assets/ctij_item_rusted_dagger.png" id="2_5kwlr"]
-[ext_resource type="Texture2D" uid="uid://byjo4088evfo1" path="res://resources/assets/ctij_item_water_bottle.png" id="3_gxps2"]
-[ext_resource type="Texture2D" uid="uid://caecqjymmlkt7" path="res://resources/assets/ctij_item_healing_potion.png" id="4_djf5t"]
-[ext_resource type="Texture2D" uid="uid://cosll8njq0rfa" path="res://resources/assets/ctij_item_scrap.png" id="5_djf5t"]
+[ext_resource type="Texture2D" uid="uid://bbnu1nqa4osfl" path="res://resources/assets/sprites/inventory_items/ctij_item_rusted_dagger.png" id="1_djf5t"]
+[ext_resource type="Texture2D" uid="uid://caecqjymmlkt7" path="res://resources/assets/sprites/inventory_items/ctij_item_healing_potion.png" id="2_48q0h"]
+[ext_resource type="Texture2D" uid="uid://byjo4088evfo1" path="res://resources/assets/sprites/inventory_items/ctij_item_water_bottle.png" id="3_g4n1g"]
+[ext_resource type="Texture2D" uid="uid://d3dia38ceoa4t" path="res://resources/assets/sprites/inventory_items/ctij_item_nettle.png" id="4_plmoc"]
+[ext_resource type="Texture2D" uid="uid://cosll8njq0rfa" path="res://resources/assets/sprites/inventory_items/ctij_item_scrap.png" id="5_djf5t"]
 
 [resource]
 script = ExtResource("1_c26g3")
@@ -62,16 +62,16 @@ _property_index = Dictionary[StringName, Dictionary]({
 }
 },
 &"sprite": {
-ExtResource("2_5kwlr"): {
+ExtResource("1_djf5t"): {
 &"rusted_dagger": true
 },
-ExtResource("4_djf5t"): {
+ExtResource("2_48q0h"): {
 &"health_potion": true
 },
-ExtResource("3_gxps2"): {
+ExtResource("3_g4n1g"): {
 &"water_bottle": true
 },
-ExtResource("1_utrdk"): {
+ExtResource("4_plmoc"): {
 &"nettle": true
 },
 ExtResource("5_djf5t"): {

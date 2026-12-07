@@ -6,8 +6,9 @@ var current_station_menu
 var current_inventory_menu
 
 const PLAYER_INVENTORY = preload("res://ui/player_inventory.tscn")
-const CHEST_UI = preload("uid://dvv8wbpirtxrv")
-const CRAFTING_MENU = preload("uid://dq3dh8gycgurq")
+const CHEST_UI = preload("res://ui/chest_ui.tscn")
+const CRAFTING_MENU = preload("res://ui/crafting_menu.tscn")
+const DUNGEON_SELECT = preload("res://ui/dungeon_select.tscn")
 
 func open_station_menu(menu_template, station:Station = null):
 	if current_station_menu == null and current_inventory_menu == null: # dont overlap menus

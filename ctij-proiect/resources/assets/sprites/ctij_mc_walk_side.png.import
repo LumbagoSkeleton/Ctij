@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkugmtawifvx5"
-path="res://.godot/imported/ctij_mc_idle_down.png-345c65d88081bb679c66f066b2ddb01b.ctex"
+uid="uid://veg3xychugsc"
+path="res://.godot/imported/ctij_mc_walk_side.png-7a88f9ff2f2a8493be2374fe67efc6d1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/assets/ctij_mc_idle_down.png"
-dest_files=["res://.godot/imported/ctij_mc_idle_down.png-345c65d88081bb679c66f066b2ddb01b.ctex"]
+source_file="res://resources/assets/sprites/ctij_mc_walk_side.png"
+dest_files=["res://.godot/imported/ctij_mc_walk_side.png-7a88f9ff2f2a8493be2374fe67efc6d1.ctex"]
 
 [params]
 

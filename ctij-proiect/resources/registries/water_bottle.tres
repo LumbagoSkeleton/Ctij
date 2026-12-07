@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemEntry" format=3 uid="uid://dwh8j40h4g6kp"]
 
 [ext_resource type="Script" uid="uid://htiygx68blws" path="res://resources/registries/item_entry.gd" id="1_y21fc"]
-[ext_resource type="Texture2D" uid="uid://byjo4088evfo1" path="res://resources/assets/ctij_item_water_bottle.png" id="2_30wlo"]
+[ext_resource type="Texture2D" uid="uid://byjo4088evfo1" path="res://resources/assets/sprites/inventory_items/ctij_item_water_bottle.png" id="2_30wlo"]
 
 [resource]
 script = ExtResource("1_y21fc")

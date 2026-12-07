@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mqikvh2n05gf"
-path="res://.godot/imported/ctij_mc_idle_side.png-8149b193970fafb239cb6b35981eb41a.ctex"
+uid="uid://byjo4088evfo1"
+path="res://.godot/imported/ctij_item_water_bottle.png-8a99482b9a23def68dd291b264722d0d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/assets/ctij_mc_idle_side.png"
-dest_files=["res://.godot/imported/ctij_mc_idle_side.png-8149b193970fafb239cb6b35981eb41a.ctex"]
+source_file="res://resources/assets/sprites/inventory_items/ctij_item_water_bottle.png"
+dest_files=["res://.godot/imported/ctij_item_water_bottle.png-8a99482b9a23def68dd291b264722d0d.ctex"]
 
 [params]
 

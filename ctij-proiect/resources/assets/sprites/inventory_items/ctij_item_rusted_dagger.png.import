@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://caecqjymmlkt7"
-path="res://.godot/imported/ctij_item_healing_potion.png-bbd11e9b8a2d58e4ec7455dea8ed1d28.ctex"
+uid="uid://bbnu1nqa4osfl"
+path="res://.godot/imported/ctij_item_rusted_dagger.png-445a6a3adf48f69652363d5a8fb2f192.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/assets/ctij_item_healing_potion.png"
-dest_files=["res://.godot/imported/ctij_item_healing_potion.png-bbd11e9b8a2d58e4ec7455dea8ed1d28.ctex"]
+source_file="res://resources/assets/sprites/inventory_items/ctij_item_rusted_dagger.png"
+dest_files=["res://.godot/imported/ctij_item_rusted_dagger.png-445a6a3adf48f69652363d5a8fb2f192.ctex"]
 
 [params]
 

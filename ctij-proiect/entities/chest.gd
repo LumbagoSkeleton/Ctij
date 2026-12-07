@@ -15,7 +15,7 @@ func _ready():
 func populate_chest():
 	for i in range(0, randi_range(1,5)):
 		var item = Item.new()
-		var id = randi_range(0,1)
+		var id = randi_range(0,4)
 		var entries= ITEM_REGISTRY.filter(&"id", id)
 		var entry:ItemEntry = ITEM_REGISTRY.load_entry(entries[0])
 		print_debug("entry: " + str(entry.id) + " " + str(entry.max_amount) + " " + str(entry.sprite.resource_path))

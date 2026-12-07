@@ -52,6 +52,12 @@ func _input(event: InputEvent) -> void:
 					else:
 						ui_canvas.close_station_menu()
 						PlayerData.state = PlayerData.State.IDLE
+				elif closest_station is HomeDoor:
+					if PlayerData.state == PlayerData.State.IDLE:
+						ui_canvas.open_station_menu(ui_canvas.DUNGEON_SELECT)
+					else:
+						ui_canvas.close_station_menu()
+						PlayerData.state = PlayerData.State.IDLE
 
 func _process(delta: float) -> void:
 	if is_left_mouse_pressed:
@@ -166,6 +172,9 @@ func _physics_process(delta: float) -> void:
 	movement_direction()
 	if inputDirection == Vector2.ZERO:
 		play_idle_anim()
+	z_index = round(position.y / 24)
+	if position.y < 0:
+		z_index += 1
 
 
 func _on_station_detecter_area_entered(area: Area2D) -> void:

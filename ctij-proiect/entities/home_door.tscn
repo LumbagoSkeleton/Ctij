@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dy6o4dq3h8xwj"]
+
+[ext_resource type="Texture2D" uid="uid://dqpe1d2flmnww" path="res://resources/assets/sprites/ctij_home_door_spritesheet.png" id="1_ngst3"]
+[ext_resource type="Script" uid="uid://c6spkc8dbjj3y" path="res://entities/home_door.gd" id="1_o82sg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o82sg"]
+size = Vector2(24, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jxanw"]
+radius = 35.014282
+
+[node name="HomeDoor" type="StaticBody2D" unique_id=1974084319]
+script = ExtResource("1_o82sg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1580515407]
+texture = ExtResource("1_ngst3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1363983910]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_o82sg")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1281135789]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=330209202]
+shape = SubResource("CircleShape2D_jxanw")

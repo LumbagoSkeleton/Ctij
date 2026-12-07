@@ -2,7 +2,7 @@
 
 extends Node
 
-const ITEM_REGISTRY = preload("uid://c0feiqx4dv1fe")
+const ITEM_REGISTRY = preload("res://resources/registries/item_registry.tres")
 
 @onready var inventory:Inventory = Inventory.new()
 enum State { IDLE, IN_MENU }

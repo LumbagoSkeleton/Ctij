@@ -78,3 +78,11 @@ func get_item_at_grid_pos(grid_pos:Vector2i):
 
 func get_grid_pos_of_item(item:Item):
 	return items.find_key(item)
+
+func get_first_empty_slot():
+	for r in range(0, ROWS):
+		for c in range(0, COLUMNS):
+			var grid_pos = Vector2(c,r)
+			if not items.has(grid_pos):
+				return grid_pos
+	return null

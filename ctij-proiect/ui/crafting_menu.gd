@@ -109,5 +109,9 @@ func load_crafting_recipes():
 		crafting_list_container.add_child(recipe_button)
 		recipe_button.crafting_recipe = recipe
 		recipe_button.show_visual_recipe()
-		recipe_button.pressed.connect(func(): recipe.craft(); recipe_button.update_disabled())
+		recipe_button.pressed.connect(func(): recipe.craft(); refresh_availability())
+
+func refresh_availability():
+	for recipe_button:CraftingRecipeButton in crafting_list_container.get_children():
+		recipe_button.update_disabled()
 #endregion

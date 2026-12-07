@@ -18,6 +18,7 @@ func craft():
 			if valid_slot_search["operation"] == 1:
 				PlayerData.inventory.add_item(valid_slot_search["position"], given_item)
 			if valid_slot_search["operation"] == 2:
+				valid_slot_search["stacked_item"].item_amount += given_item.item_amount
 				PlayerData.inventory.update_item(valid_slot_search["position"], valid_slot_search["stacked_item"])
 
 func get_first_required_item(item):
@@ -27,7 +28,7 @@ func get_first_required_item(item):
 			return {"inv_position": grid_pos, "inv_item": player_item}
 	return null
 
-func get_first_valid_slot(item):
+func get_first_valid_slot(item:Item):
 	for r in range(0, PlayerData.inventory.ROWS-1):
 		for c in range(0,PlayerData.inventory.COLUMNS-1):
 			# checks for first free/stackable slot in inventory 
@@ -35,7 +36,7 @@ func get_first_valid_slot(item):
 			var item_at_grid_pos:Item = PlayerData.inventory.get_item_at_grid_pos(grid_pos)
 			if item_at_grid_pos == null:
 				return {"position": grid_pos, "operation":1} # code 1 - add item to empty slot
-			elif item_at_grid_pos.id == item.id:
+			elif item_at_grid_pos.id == item.id and item.item_amount != -1:
 				return {"position": grid_pos, "operation":2, "stacked_item":item_at_grid_pos} # code 2 - stack item to occupied stackable slot
 	return {"position": null, "operation":-1} # no valid position found
 

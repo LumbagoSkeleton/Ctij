@@ -35,31 +35,31 @@ func _input(event: InputEvent) -> void:
 	
 	if event is InputEventKey:
 		if event.is_action_pressed("Open inventory"):
-			if PlayerData.state == PlayerData.State.IDLE:
+			if StateManager.state == StateManager.State.IDLE:
 				ui_canvas.open_inventory()
 			else:
 				ui_canvas.close_inventory()
 		elif event.is_action_pressed("Use station"):
 			if closest_station != null:
 				if closest_station is Workbench:
-					if PlayerData.state == PlayerData.State.IDLE:
+					if StateManager.state == StateManager.State.IDLE:
 						ui_canvas.open_station_menu(ui_canvas.CRAFTING_MENU)
 					else:
 						ui_canvas.close_station_menu()
 				elif closest_station is Chest:
-					if PlayerData.state == PlayerData.State.IDLE:
+					if StateManager.state == StateManager.State.IDLE:
 						ui_canvas.open_station_menu(ui_canvas.CHEST_UI, closest_station)
 					else:
 						ui_canvas.close_station_menu()
-						PlayerData.state = PlayerData.State.IDLE
+						StateManager.state = StateManager.State.IDLE
 				elif closest_station is HomeDoor:
-					if PlayerData.state == PlayerData.State.IDLE:
+					if StateManager.state == StateManager.State.IDLE:
 						ui_canvas.open_station_menu(ui_canvas.DUNGEON_SELECT)
 					else:
 						ui_canvas.close_station_menu()
-						PlayerData.state = PlayerData.State.IDLE
+						StateManager.state = StateManager.State.IDLE
 		elif event.is_action_pressed("pause"):
-			if PlayerData.state == PlayerData.State.IDLE:
+			if StateManager.state == StateManager.State.IDLE:
 				ui_canvas.open_pause_menu()
 			else:
 				ui_canvas.close_pause_menu()
@@ -84,7 +84,7 @@ func _is_left_mouse_held_down():
 
 func player_movement():
 	inputDirection=Input.get_vector("Move Left","Move Right","Move Up","Move Down")
-	if PlayerData.state == PlayerData.State.IDLE:
+	if StateManager.state == StateManager.State.IDLE:
 		velocity=inputDirection*speed
 	else:
 		velocity=Vector2.ZERO

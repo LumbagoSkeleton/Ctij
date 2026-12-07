@@ -6,15 +6,6 @@ const ITEM_REGISTRY = preload("res://resources/registries/item_registry.tres")
 
 @onready var inventory:Inventory = Inventory.new()
 
-### TO MOVE THESE TO NEW STATE MANAGER
-enum State { IDLE, IN_MENU, MAIN_MENU }
-var state:State = State.MAIN_MENU:
-	set(new):
-		state = new
-		state_updated.emit()
-signal state_updated
-signal load_game
-
 func _ready():
 	populate_inventory()
 

@@ -14,38 +14,38 @@ const PAUSE_MENU = preload("uid://cwk57tswjddf6")
 
 func open_station_menu(menu_template, station:Station = null):
 	if current_station_menu == null and current_inventory_menu == null: # dont overlap menus
-		if PlayerData.state != PlayerData.State.IN_MENU:
+		if StateManager.state != StateManager.State.IN_MENU:
 			current_station_menu = menu_template.instantiate()
 			add_child(current_station_menu)
 			if station is Chest: # assign opened chest to menu
 				current_station_menu.set_chest(station)
 				current_station_menu.init_slots()
-			PlayerData.state = PlayerData.State.IN_MENU
+			StateManager.state = StateManager.State.IN_MENU
 
 func close_station_menu():
 	if current_station_menu != null:
 		current_station_menu.queue_free()
-		PlayerData.state = PlayerData.State.IDLE
+		StateManager.state = StateManager.State.IDLE
 
 func open_inventory():
 	if current_station_menu == null and current_inventory_menu == null: # dont overlap menus
-		if PlayerData.state != PlayerData.State.IN_MENU:
+		if StateManager.state != StateManager.State.IN_MENU:
 			current_inventory_menu = PLAYER_INVENTORY.instantiate()
 			add_child(current_inventory_menu)
-			PlayerData.state = PlayerData.State.IN_MENU
+			StateManager.state = StateManager.State.IN_MENU
 
 func close_inventory():
 	if current_inventory_menu != null:
 		current_inventory_menu.queue_free()
-		PlayerData.state = PlayerData.State.IDLE
+		StateManager.state = StateManager.State.IDLE
 
 func open_pause_menu():
 	if pause_menu == null:
 		pause_menu = PAUSE_MENU.instantiate()
 		add_child(pause_menu)
-		PlayerData.state = PlayerData.State.IN_MENU
+		StateManager.state = StateManager.State.IN_MENU
 
 func close_pause_menu():
 	if pause_menu != null:
 		pause_menu.queue_free()
-		PlayerData.state = PlayerData.State.IDLE
+		StateManager.state = StateManager.State.IDLE

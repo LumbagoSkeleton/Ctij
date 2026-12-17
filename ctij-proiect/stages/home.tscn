@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bxr7l8gbwu7h7" path="res://resources/assets/tilesets/ctij_home_tileset.png" id="1_2r107"]
 [ext_resource type="TileSet" uid="uid://xteus5nfanme" path="res://resources/tilesets/interactables_tileset.tres" id="2_o8whc"]
 [ext_resource type="Script" uid="uid://rdgwh75k4wpa" path="res://scripts/objects.gd" id="3_o8whc"]
+[ext_resource type="PackedScene" uid="uid://nsabpnv05few" path="res://entities/bat_wolf.tscn" id="4_beh4d"]
+[ext_resource type="PackedScene" uid="uid://dc0a8pqcqcwi0" path="res://entities/cave_slugger.tscn" id="5_vfxsu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r107"]
 texture = ExtResource("1_2r107")
@@ -76,3 +78,8 @@ z_index = 5
 tile_map_data = PackedByteArray("AAD9//7/AAAAAAAAAQABAAMAAAAAAAAAAQD//wAAAAAAAAAAAQD///3/AAAAAAAAAwACAP7/AAAAAAAAAgA=")
 tile_set = ExtResource("2_o8whc")
 script = ExtResource("3_o8whc")
+
+[node name="BatWolf" parent="." unique_id=1902330468 instance=ExtResource("4_beh4d")]
+
+[node name="CaveSlugger" parent="." unique_id=1524492072 instance=ExtResource("5_vfxsu")]
+position = Vector2(72, 21)
